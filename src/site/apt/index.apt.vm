@@ -26,7 +26,7 @@ Introduction to Apache Tentacles&#8482;
  Apache Tentacles&#8482; will download all the archives from a nexus/staging repo, unpack them and create a little report of what is there.
 
 +------------------------------------------+
-java -ea -jar apache-tentacles-${previousTentaclesVersion}-jar-with-dependencies.jar https://repository.apache.org/content/repositories/orgapacheopenejb-090
+java -ea -jar apache-tentacles-${previousTentaclesVersion}-jar-with-dependencies.jar https://repository.apache.org/content/repositories/releases/org/apache/creadur/tentacles/
 +------------------------------------------+
 
  Assertions must be enabled.
@@ -50,12 +50,12 @@ archives.html
 licenses.html
 notices.html
 style.css
-org.apache.openejb.openejb-core.3.0.4.openejb-core-3.0.4.jar.licenses.html
-org.apache.openejb.openejb-core.3.0.4.openejb-core-3.0.4.jar.notices.html
-org.apache.openejb.openejb-standalone.3.0.4.openejb-standalone-3.0.4.zip.licenses.html
-org.apache.openejb.openejb-standalone.3.0.4.openejb-standalone-3.0.4.zip.notices.html
-org.apache.openejb.openejb-tomcat-webapp.3.0.4.openejb-tomcat-webapp-3.0.4.war.licenses.html
-org.apache.openejb.openejb-tomcat-webapp.3.0.4.openejb-tomcat-webapp-3.0.4.war.notices.html
+apache-tentacles.0.1.apache-tentacles-0.1.jar.licenses.html
+apache-tentacles.0.1.apache-tentacles-0.1.jar.notices.html
+apache-tentacles.0.1.apache-tentacles-0.1-jar-with-dependencies.jar.licenses.html
+apache-tentacles.0.1.apache-tentacles-0.1-jar-with-dependencies.jar.notices.html
+apache-tentacles.0.1.apache-tentacles-0.1-source-release.zip.licenses.html
+apache-tentacles.0.1.apache-tentacles-0.1-source-release.zip.notices.html
 ...
 +------------------------------------------+
 

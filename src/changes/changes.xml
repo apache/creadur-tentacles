@@ -94,6 +94,8 @@ The <action> type attribute can be add,update,fix,remove.
         Remove the repository URI from local paths even if scheme or host differ and abbreviate report names that are too long.
         Replace colons in local paths, as directories such as "http:" are invalid on Windows and break links in the reports.
         Log an error instead of creating empty reports if the repository does not exist or is not reachable.
+        Limit the number of retries, as failed requests were repeated endlessly.
+        Fix layout of the main page and use an existing repository as example.
       </action>
     </release>
     <release version="0.1" date="2022-10-22" description="Initial release of Tentacles.">
