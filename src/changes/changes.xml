@@ -97,7 +97,7 @@ The <action> type attribute can be add,update,fix,remove.
         Limit the number of retries, as failed requests were repeated endlessly.
         Scan local repositories completely by default, as the previous default filter did not match any archive.
         Add a page to the site that describes how to analyze remote and local repositories.
-        Fix layout of the main page and use an existing repository as example in the documentation and help text.
+        Fix layout of the main page and encoding of the page titles and use an existing repository as example in the documentation and help text.
       </action>
     </release>
     <release version="0.1" date="2022-10-22" description="Initial release of Tentacles.">
