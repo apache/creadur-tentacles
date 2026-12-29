@@ -134,6 +134,15 @@ content/foo.zip.contents/lib/bar.jar.contents/org/bar/Some.class
 
  Overall it would be great if this tool could perform some validation:
 
- * Existence of LICENSE/NOTICE files: - flag binaries that contain no LICENSE or NOTICE files - flag binaries that contain too many LICENSE or NOTICE files
+ * Existence of LICENSE/NOTICE files: 
 
- * Contents of LICENSE/NOTICE files: - better matching of missing license/notice text - look false license/notice text, text that applied to "sub" binaries once included in a binary, but are no longer present
+    * flag binaries that contain no LICENSE or NOTICE files 
+
+    * flag binaries that contain too many LICENSE or NOTICE files
+
+ * Contents of LICENSE/NOTICE files: 
+
+    * better matching of missing license/notice text 
+
+    * look false license/notice text, text that applied to "sub" binaries once included in a binary, but are no longer present
+
