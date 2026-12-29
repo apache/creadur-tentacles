@@ -393,7 +393,8 @@ public class Main {
      * @return relative path without any colons, as these are invalid on Windows.
      */
     static String localPath(final URI resource, final URI repository) {
-        final String repositoryPath = repository.getRawPath().replaceFirst("/*$", "/");
+        final String rawPath = repository.getRawPath();
+        final String repositoryPath = rawPath.endsWith("/") ? rawPath : rawPath + "/";
         final String resourcePath = resource.getRawPath();
 
         final String path = resourcePath.startsWith(repositoryPath)
