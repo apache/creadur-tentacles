@@ -394,6 +394,7 @@ public class Main {
      */
     static String localPath(final URI resource, final URI repository) {
         final String rawPath = repository.getRawPath();
+        // S1075 is a false positive: paths of URIs are separated by slashes on every platform
         final String repositoryPath = rawPath.endsWith("/") ? rawPath : rawPath + "/"; // NOSONAR
         final String resourcePath = resource.getRawPath();
 
