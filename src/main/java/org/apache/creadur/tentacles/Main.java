@@ -100,7 +100,7 @@ public class Main {
     	
     	if(args == null || args.length < 1) {
     		log.error("Error: Input parameter missing - you did not specify any component to run Apache Tentacles on.");
-    		log.error("Please launch Apache Tentacles with an URI to work on such as 'https://repository.apache.org/content/repositories/orgapachecreadur-1000/'.");
+    		log.error("Please launch Apache Tentacles with an URI to work on such as 'https://repository.apache.org/content/repositories/releases/org/apache/creadur/tentacles/'.");
     	} else {
             final Configuration configuration = new Configuration(args);
             final Platform platform = Platform.aPlatform();
