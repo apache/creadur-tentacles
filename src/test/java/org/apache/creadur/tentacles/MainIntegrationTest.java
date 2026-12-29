@@ -81,6 +81,61 @@ public class MainIntegrationTest {
                 .contains("href=\"org.apache.rat.0.11.rat-0.11.jar.notices.html\"");
     }
 
+    @Test
+    public void nothingIsCreatedIfTheRepositoryIsNotFound() throws Exception {
+        assertThatNothingIsCreatedFor("http://localhost:" + port() + "/content/repositories/missing");
+    }
+
+    @Test
+    public void nothingIsCreatedIfTheServerIsNotReachable() throws Exception {
+        final String repository = "http://127.0.0.1:" + port() + REPOSITORY;
+        this.server.stop(0);
+
+        assertThatNothingIsCreatedFor(repository);
+    }
+
+    @Test
+    public void nothingIsCreatedIfTheServerFails() throws Exception {
+        this.server.createContext("/broken/", exchange -> {
+            try (exchange) {
+                exchange.sendResponseHeaders(500, -1);
+            }
+        });
+
+        assertThatNothingIsCreatedFor("http://localhost:" + port() + "/broken/");
+    }
+
+    @Test
+    public void nothingIsCreatedIfTheLocalDirectoryDoesNotExist() throws Exception {
+        assertThatNothingIsCreatedFor(this.folder.getRoot().toPath().resolve("missing").toUri().toString());
+    }
+
+    @Test
+    public void missingSubdirectoriesAreSkipped() throws Exception {
+        final Path output = this.folder.getRoot().toPath().resolve("output");
+        final String links = "<a href=\"missing/\">missing/</a><a href=\"" + ARCHIVE + "\">rat-0.11.jar</a>";
+        serve("/incomplete/" + ARCHIVE, archive());
+        this.server.createContext("/incomplete/missing/", exchange -> {
+            try (exchange) {
+                exchange.sendResponseHeaders(404, 0);
+            }
+        });
+        serve("/incomplete/", links.getBytes(StandardCharsets.UTF_8));
+
+        Main.main(new String[] {"http://localhost:" + port() + "/incomplete/", output.toString()});
+
+        assertThat(output.resolve("repo").resolve(ARCHIVE)).isRegularFile();
+        assertThat(output.resolve("repo/missing")).doesNotExist();
+    }
+
+    private void assertThatNothingIsCreatedFor(final String repository) throws Exception {
+        final Path output = this.folder.getRoot().toPath().resolve("output");
+
+        Main.main(new String[] {repository, output.toString()});
+
+        assertThat(output).doesNotExist();
+    }
+
     private int port() {
         return this.server.getAddress().getPort();
     }

@@ -102,9 +102,24 @@ public class Main {
     		log.error("Error: Input parameter missing - you did not specify any component to run Apache Tentacles on.");
     		log.error("Please launch Apache Tentacles with an URI to work on such as 'https://repository.apache.org/content/repositories/orgapachecreadur-1000/'.");
     	} else {
-            new Main(args).run();
+            final Configuration configuration = new Configuration(args);
+            final Platform platform = Platform.aPlatform();
+            // check first, as creating an instance already creates the output directories
+            if (repositoryExists(configuration, platform)) {
+                new Main(configuration, platform).run();
+            } else {
+                log.error("Nothing to do, as the repository is not available: {}", configuration.getStagingRepositoryURI());
+            }
     	}
     	
+    }
+
+    private static boolean repositoryExists(final Configuration configuration, final Platform platform) {
+        final URI repository = configuration.getStagingRepositoryURI();
+        if (HTTP.isRepositoryFor(configuration)) {
+            return new NexusClient(platform).exists(repository);
+        }
+        return !LOCAL_FILE_SYSTEM.isRepositoryFor(configuration) || new File(repository).exists();
     }
 
     private void run() throws Exception {
