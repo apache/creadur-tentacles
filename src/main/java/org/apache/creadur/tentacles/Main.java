@@ -188,15 +188,10 @@ public class Main {
                     .template("legal/archive-licenses.vm")
                     .add("archive", archive)
                     .add("reports", this.reports)
-                    .write(reportFile(this.reports.licenses(archive)));
+                    .write(new File(this.layout.getOutputDirectory(),
+                            this.reports.licenses(archive)));
         }
 
-    }
-
-    private File reportFile(final String link) {
-        final File file = Reports.file(this.layout.getOutputDirectory(), link);
-        this.fileSystem.mkparent(file);
-        return file;
     }
 
     private void classifyLicenses(final Archive archive) throws IOException {
@@ -261,7 +256,8 @@ public class Main {
                     .template("legal/archive-notices.vm")
                     .add("archive", archive)
                     .add("reports", this.reports)
-                    .write(reportFile(this.reports.notices(archive)));
+                    .write(new File(this.layout.getOutputDirectory(),
+                            this.reports.notices(archive)));
         }
     }
 
@@ -388,19 +384,22 @@ public class Main {
     }
 
     /**
-     * Determines the local path of a resource relative to the given repository. The full URI is
-     * used if the resource is located elsewhere, e.g. if the repository links to http instead of
-     * https. Colons are replaced as they are invalid in Windows paths and break relative links.
+     * Determines the local path of a resource relative to the given repository. Scheme and host
+     * are ignored, as a repository may link to its contents via http instead of https. The full
+     * URI is used if the resource is located outside of the repository.
      *
      * @param resource   URI of the resource to store locally.
      * @param repository URI of the repository.
-     * @return relative path without any colons.
+     * @return relative path without any colons, as these are invalid on Windows.
      */
     static String localPath(final URI resource, final URI repository) {
-        return resource.toString()
-                .replace(repository.toString(), "")
-                .replaceFirst("^/", "")
-                .replace(':', '_');
+        final String repositoryPath = repository.getRawPath().replaceFirst("/*$", "/");
+        final String resourcePath = resource.getRawPath();
+
+        final String path = resourcePath.startsWith(repositoryPath)
+                ? resourcePath.substring(repositoryPath.length())
+                : resource.toString();
+        return path.replace(':', '_');
     }
 
 }

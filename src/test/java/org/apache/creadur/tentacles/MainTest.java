@@ -33,8 +33,20 @@ public class MainTest {
     }
 
     @Test
+    public void localPathIgnoresSchemeAndHostOfTheRepository() {
+        assertThat(Main.localPath(URI.create("http://localhost:8081/content/staging/org/rat.jar"), REPOSITORY))
+                .isEqualTo("org/rat.jar");
+    }
+
+    @Test
+    public void localPathIgnoresTrailingSlashOfTheRepository() {
+        assertThat(Main.localPath(URI.create(REPOSITORY + "/org/rat.jar"), URI.create(REPOSITORY + "/")))
+                .isEqualTo("org/rat.jar");
+    }
+
+    @Test
     public void localPathOfResourcesOutsideOfTheRepositoryContainsNoColon() {
-        assertThat(Main.localPath(URI.create("http://localhost:8081/org/apache/rat.jar"), REPOSITORY))
-                .isEqualTo("http_//localhost_8081/org/apache/rat.jar");
+        assertThat(Main.localPath(URI.create("http://localhost:8081/content/staging-2/rat.jar"), REPOSITORY))
+                .isEqualTo("http_//localhost_8081/content/staging-2/rat.jar");
     }
 }

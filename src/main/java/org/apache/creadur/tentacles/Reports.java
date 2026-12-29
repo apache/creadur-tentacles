@@ -18,52 +18,66 @@
  */
 package org.apache.creadur.tentacles;
 
-import java.io.File;
 import java.net.URI;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
 
 public class Reports {
-    private static final String REPORT_DIRECTORY = "reports/";
+    /**
+     * Some file systems allow less than the usual 255 bytes per file name, eCryptfs is limited
+     * to 143. The remaining characters are reserved for the suffix and a number.
+     */
+    static final int MAX_BASE_NAME_LENGTH = 120;
+
+    private static final String INVALID_CHARACTERS = "[^A-Za-z0-9._+-]";
+
+    private final Map<URI, String> baseNames = new HashMap<>();
+    private final Set<String> usedNames = new HashSet<>();
 
     public String licenses(final Archive archive) {
-        return link(archive.getUri(), ".licenses.html");
+        return baseName(archive.getUri()) + ".licenses.html";
     }
 
     public String notices(final Archive archive) {
-        return link(archive.getUri(), ".notices.html");
+        return baseName(archive.getUri()) + ".notices.html";
     }
 
     /**
-     * @param archive archive to report on.
-     * @return relative path from the reports of the given archive back to the output directory.
+     * @param uri archive URI relative to the repository directory.
+     * @return name that is unique for the given URI, a number is appended if necessary.
      */
-    public String root(final Archive archive) {
-        return root(archive.getUri());
+    String baseName(final URI uri) {
+        return this.baseNames.computeIfAbsent(uri, key -> {
+            final String name = flatten(key);
+            String unique = name;
+            for (int i = 2; !this.usedNames.add(unique); i++) {
+                unique = name + "-" + i;
+            }
+            return unique;
+        });
     }
 
     /**
-     * Reports keep the directory structure of the repository. Flattening the path into a single
-     * file name would exceed the maximum length of a file name.
-     *
-     * @param uri    archive URI relative to the repository directory.
-     * @param suffix suffix of the report file.
-     * @return link to the report relative to the output directory.
+     * Flattens the path into a single name. If the name is too long the leading directories are
+     * abbreviated to their first character, but only as many as necessary.
      */
-    static String link(final URI uri, final String suffix) {
-        return REPORT_DIRECTORY + uri + suffix;
+    private static String flatten(final URI uri) {
+        final String[] segments = uri.getPath().split("/");
+        String name = join(segments);
+        for (int i = 0; i < segments.length - 1 && name.length() > MAX_BASE_NAME_LENGTH; i++) {
+            if (!segments[i].isEmpty()) {
+                segments[i] = segments[i].substring(0, 1);
+            }
+            name = join(segments);
+        }
+        // keep the end of the name as it contains the artifact's version and type
+        return name.substring(Math.max(0, name.length() - MAX_BASE_NAME_LENGTH));
     }
 
-    static String root(final URI uri) {
-        final long depth = link(uri, "").chars().filter(c -> c == '/').count();
-        return "../".repeat((int) depth);
-    }
-
-    /**
-     * @param outputDirectory output directory.
-     * @param link            link to a report relative to the output directory.
-     * @return file the link points to, links are URL-encoded whereas files are not.
-     */
-    static File file(final File outputDirectory, final String link) {
-        return new File(outputDirectory, URI.create(link).getPath());
+    private static String join(final String... segments) {
+        return String.join(".", segments).replaceAll(INVALID_CHARACTERS, "_");
     }
 
 }

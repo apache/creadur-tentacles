@@ -18,32 +18,48 @@ package org.apache.creadur.tentacles;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import java.io.File;
 import java.net.URI;
 
 import org.junit.Test;
 
 public class ReportsTest {
 
-    private static final String SUFFIX = ".licenses.html";
+    private static final String LONG_DIRECTORY = "d".repeat(100);
+
+    private final Reports reports = new Reports();
 
     @Test
-    public void linkKeepsTheDirectoryStructure() {
-        assertThat(Reports.link(URI.create("org/apache/rat/rat-0.11.jar"), SUFFIX))
-                .isEqualTo("reports/org/apache/rat/rat-0.11.jar.licenses.html");
+    public void shortNamesAreOnlyFlattened() {
+        assertThat(baseName("org/apache/rat/0.11/rat-0.11.jar"))
+                .isEqualTo("org.apache.rat.0.11.rat-0.11.jar");
     }
 
     @Test
-    public void rootLeadsBackToTheOutputDirectory() {
-        assertThat(Reports.root(URI.create("rat.jar"))).isEqualTo("../");
-        assertThat(Reports.root(URI.create("org/apache/rat.jar"))).isEqualTo("../../../");
+    public void onlyAsManyDirectoriesAsNecessaryAreAbbreviated() {
+        assertThat(baseName("org/" + LONG_DIRECTORY + "/rat/0.11/rat-0.11.jar"))
+                .isEqualTo("o.d.rat.0.11.rat-0.11.jar");
     }
 
     @Test
-    public void fileNameIsNotUrlEncoded() {
-        final File output = new File("output");
+    public void tooLongArtifactNamesKeepTheirEnd() {
+        assertThat(baseName("org/" + LONG_DIRECTORY + LONG_DIRECTORY + "-0.11.jar"))
+                .hasSize(Reports.MAX_BASE_NAME_LENGTH)
+                .endsWith("d-0.11.jar");
+    }
 
-        assertThat(Reports.file(output, Reports.link(URI.create("org/my%20rat.jar"), SUFFIX)))
-                .isEqualTo(new File(output, "reports/org/my rat.jar.licenses.html"));
+    @Test
+    public void namesAreUniqueAndStable() {
+        assertThat(baseName("org/rat.jar")).isEqualTo("org.rat.jar");
+        assertThat(baseName("org.rat.jar")).isEqualTo("org.rat.jar-2");
+        assertThat(baseName("org/rat.jar")).isEqualTo("org.rat.jar");
+    }
+
+    @Test
+    public void namesAreValidInLinks() {
+        assertThat(baseName("org/my%20rat%2520.jar")).isEqualTo("org.my_rat_20.jar");
+    }
+
+    private String baseName(final String uri) {
+        return this.reports.baseName(URI.create(uri));
     }
 }

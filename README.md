@@ -37,12 +37,12 @@ Once the tool has run, the following files directories will exist:
     licenses.html
     notices.html
     style.css
-    reports/org/apache/openejb/openejb-core/3.0.4/openejb-core-3.0.4.jar.licenses.html
-    reports/org/apache/openejb/openejb-core/3.0.4/openejb-core-3.0.4.jar.notices.html
-    reports/org/apache/openejb/openejb-standalone/3.0.4/openejb-standalone-3.0.4.zip.licenses.html
-    reports/org/apache/openejb/openejb-standalone/3.0.4/openejb-standalone-3.0.4.zip.notices.html
-    reports/org/apache/openejb/openejb-tomcat-webapp/3.0.4/openejb-tomcat-webapp-3.0.4.war.licenses.html
-    reports/org/apache/openejb/openejb-tomcat-webapp/3.0.4/openejb-tomcat-webapp-3.0.4.war.notices.html
+    org.apache.openejb.openejb-core.3.0.4.openejb-core-3.0.4.jar.licenses.html
+    org.apache.openejb.openejb-core.3.0.4.openejb-core-3.0.4.jar.notices.html
+    org.apache.openejb.openejb-standalone.3.0.4.openejb-standalone-3.0.4.zip.licenses.html
+    org.apache.openejb.openejb-standalone.3.0.4.openejb-standalone-3.0.4.zip.notices.html
+    org.apache.openejb.openejb-tomcat-webapp.3.0.4.openejb-tomcat-webapp-3.0.4.war.licenses.html
+    org.apache.openejb.openejb-tomcat-webapp.3.0.4.openejb-tomcat-webapp-3.0.4.war.notices.html
     ...
 
 ## repo
