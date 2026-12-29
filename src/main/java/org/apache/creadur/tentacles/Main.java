@@ -188,10 +188,15 @@ public class Main {
                     .template("legal/archive-licenses.vm")
                     .add("archive", archive)
                     .add("reports", this.reports)
-                    .write(new File(this.layout.getOutputDirectory(),
-                            this.reports.licenses(archive)));
+                    .write(reportFile(this.reports.licenses(archive)));
         }
 
+    }
+
+    private File reportFile(final String link) {
+        final File file = Reports.file(this.layout.getOutputDirectory(), link);
+        this.fileSystem.mkparent(file);
+        return file;
     }
 
     private void classifyLicenses(final Archive archive) throws IOException {
@@ -256,8 +261,7 @@ public class Main {
                     .template("legal/archive-notices.vm")
                     .add("archive", archive)
                     .add("reports", this.reports)
-                    .write(new File(this.layout.getOutputDirectory(),
-                            this.reports.notices(archive)));
+                    .write(reportFile(this.reports.notices(archive)));
         }
     }
 

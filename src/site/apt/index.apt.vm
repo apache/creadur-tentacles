@@ -50,12 +50,12 @@ archives.html
 licenses.html
 notices.html
 style.css
-org.apache.openejb.openejb-core.3.0.4.openejb-core-3.0.4.jar.licenses.html
-org.apache.openejb.openejb-core.3.0.4.openejb-core-3.0.4.jar.notices.html
-org.apache.openejb.openejb-standalone.3.0.4.openejb-standalone-3.0.4.zip.licenses.html
-org.apache.openejb.openejb-standalone.3.0.4.openejb-standalone-3.0.4.zip.notices.html
-org.apache.openejb.openejb-tomcat-webapp.3.0.4.openejb-tomcat-webapp-3.0.4.war.licenses.html
-org.apache.openejb.openejb-tomcat-webapp.3.0.4.openejb-tomcat-webapp-3.0.4.war.notices.html
+reports/org/apache/openejb/openejb-core/3.0.4/openejb-core-3.0.4.jar.licenses.html
+reports/org/apache/openejb/openejb-core/3.0.4/openejb-core-3.0.4.jar.notices.html
+reports/org/apache/openejb/openejb-standalone/3.0.4/openejb-standalone-3.0.4.zip.licenses.html
+reports/org/apache/openejb/openejb-standalone/3.0.4/openejb-standalone-3.0.4.zip.notices.html
+reports/org/apache/openejb/openejb-tomcat-webapp/3.0.4/openejb-tomcat-webapp-3.0.4.war.licenses.html
+reports/org/apache/openejb/openejb-tomcat-webapp/3.0.4/openejb-tomcat-webapp-3.0.4.war.notices.html
 ...
 +------------------------------------------+
 

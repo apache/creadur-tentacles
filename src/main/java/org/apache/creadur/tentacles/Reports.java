@@ -18,44 +18,52 @@
  */
 package org.apache.creadur.tentacles;
 
+import java.io.File;
 import java.net.URI;
-import java.nio.charset.StandardCharsets;
-import java.util.UUID;
 
 public class Reports {
-    /**
-     * Most file systems limit a single file name to 255 bytes, stay well below that.
-     */
-    static final int MAX_FILE_NAME_LENGTH = 200;
+    private static final String REPORT_DIRECTORY = "reports/";
 
     public String licenses(final Archive archive) {
-        return fileName(archive.getUri(), ".licenses.html");
+        return link(archive.getUri(), ".licenses.html");
     }
 
     public String notices(final Archive archive) {
-        return fileName(archive.getUri(), ".notices.html");
+        return link(archive.getUri(), ".notices.html");
     }
 
     /**
-     * Flattens the given archive URI into a single file name. Names that would be too long
-     * are shortened and prefixed with a hash of the full URI in order to keep them unique.
+     * @param archive archive to report on.
+     * @return relative path from the reports of the given archive back to the output directory.
+     */
+    public String root(final Archive archive) {
+        return root(archive.getUri());
+    }
+
+    /**
+     * Reports keep the directory structure of the repository. Flattening the path into a single
+     * file name would exceed the maximum length of a file name.
      *
      * @param uri    archive URI relative to the repository directory.
      * @param suffix suffix of the report file.
-     * @return file name with at most {@link #MAX_FILE_NAME_LENGTH} characters.
+     * @return link to the report relative to the output directory.
      */
-    static String fileName(final URI uri, final String suffix) {
-        final String path = uri.toString();
-        final String name = path.replace('/', '.');
-        if (name.length() + suffix.length() <= MAX_FILE_NAME_LENGTH) {
-            return name + suffix;
-        }
+    static String link(final URI uri, final String suffix) {
+        return REPORT_DIRECTORY + uri + suffix;
+    }
 
-        final String prefix =
-                UUID.nameUUIDFromBytes(path.getBytes(StandardCharsets.UTF_8)) + "-";
-        final int remaining = MAX_FILE_NAME_LENGTH - prefix.length() - suffix.length();
-        // keep the end of the name as it contains the artifact's name and version
-        return prefix + name.substring(name.length() - remaining) + suffix;
+    static String root(final URI uri) {
+        final long depth = link(uri, "").chars().filter(c -> c == '/').count();
+        return "../".repeat((int) depth);
+    }
+
+    /**
+     * @param outputDirectory output directory.
+     * @param link            link to a report relative to the output directory.
+     * @return file the link points to, links are URL-encoded whereas files are not.
+     */
+    static File file(final File outputDirectory, final String link) {
+        return new File(outputDirectory, URI.create(link).getPath());
     }
 
 }

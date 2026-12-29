@@ -91,7 +91,7 @@ The <action> type attribute can be add,update,fix,remove.
         TODO: before releasing TENTACLES-16: collect all dependabot updates for release 0.2.
       </action>
       <action issue="TENTACLES-6" type="fix" dev="pottlinger">
-        Shorten names of generated report files in order to prevent errors due to too long filenames.
+        Write archive reports into a directory structure below "reports" in order to prevent errors due to too long filenames.
         Replace colons in local paths, as directories such as "http:" are invalid on Windows and break links in the reports.
       </action>
     </release>

@@ -18,6 +18,7 @@ package org.apache.creadur.tentacles;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.io.File;
 import java.net.URI;
 
 import org.junit.Test;
@@ -25,41 +26,24 @@ import org.junit.Test;
 public class ReportsTest {
 
     private static final String SUFFIX = ".licenses.html";
-    private static final String LONG_DIRECTORY = "directory/".repeat(30);
 
     @Test
-    public void shortNamesAreOnlyFlattened() {
-        assertThat(Reports.fileName(URI.create("org/apache/rat/rat-0.11.jar"), SUFFIX))
-                .isEqualTo("org.apache.rat.rat-0.11.jar.licenses.html");
+    public void linkKeepsTheDirectoryStructure() {
+        assertThat(Reports.link(URI.create("org/apache/rat/rat-0.11.jar"), SUFFIX))
+                .isEqualTo("reports/org/apache/rat/rat-0.11.jar.licenses.html");
     }
 
     @Test
-    public void nameWithMaximumLengthIsNotShortened() {
-        final String name = "a".repeat(Reports.MAX_FILE_NAME_LENGTH - SUFFIX.length());
-
-        assertThat(Reports.fileName(URI.create(name), SUFFIX)).isEqualTo(name + SUFFIX);
-        assertThat(Reports.fileName(URI.create(name + "a"), SUFFIX))
-                .hasSize(Reports.MAX_FILE_NAME_LENGTH)
-                .isNotEqualTo(name + "a" + SUFFIX);
+    public void rootLeadsBackToTheOutputDirectory() {
+        assertThat(Reports.root(URI.create("rat.jar"))).isEqualTo("../");
+        assertThat(Reports.root(URI.create("org/apache/rat.jar"))).isEqualTo("../../../");
     }
 
     @Test
-    public void longNamesAreShortenedAndKeepTheArtifactName() {
-        final URI uri = URI.create(LONG_DIRECTORY + "rat-0.11.jar");
+    public void fileNameIsNotUrlEncoded() {
+        final File output = new File("output");
 
-        assertThat(Reports.fileName(uri, SUFFIX))
-                .hasSize(Reports.MAX_FILE_NAME_LENGTH)
-                .doesNotContain("/")
-                .endsWith(".rat-0.11.jar" + SUFFIX)
-                .isEqualTo(Reports.fileName(uri, SUFFIX));
-    }
-
-    @Test
-    public void longNamesWithTheSameEndingStayUnique() {
-        final URI first = URI.create("first/" + LONG_DIRECTORY + "rat-0.11.jar");
-        final URI second = URI.create("second/" + LONG_DIRECTORY + "rat-0.11.jar");
-
-        assertThat(Reports.fileName(first, SUFFIX))
-                .isNotEqualTo(Reports.fileName(second, SUFFIX));
+        assertThat(Reports.file(output, Reports.link(URI.create("org/my%20rat.jar"), SUFFIX)))
+                .isEqualTo(new File(output, "reports/org/my rat.jar.licenses.html"));
     }
 }
