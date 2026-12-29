@@ -23,6 +23,7 @@ import java.io.IOException;
 import java.net.InetAddress;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
@@ -126,6 +127,40 @@ public class MainIntegrationTest {
 
         assertThat(output.resolve("repo").resolve(ARCHIVE)).isRegularFile();
         assertThat(output.resolve("repo/missing")).doesNotExist();
+    }
+
+    @Test
+    public void localRepositoriesAreScannedCompletelyByDefault() throws Exception {
+        final Path output = scanLocalRepository();
+
+        assertThat(output.resolve("repo/org/rat.jar")).isRegularFile();
+        assertThat(output.resolve("repo/org/rat-sources.jar")).isRegularFile();
+        assertThat(output.resolve("org.rat.jar.licenses.html")).content().contains(LICENSE);
+    }
+
+    @Test
+    public void localRepositoriesCanBeFiltered() throws Exception {
+        System.setProperty("filter", ".*-sources.*");
+        try {
+            final Path output = scanLocalRepository();
+
+            assertThat(output.resolve("repo/org/rat.jar")).doesNotExist();
+            assertThat(output.resolve("repo/org/rat-sources.jar")).isRegularFile();
+        } finally {
+            System.clearProperty("filter");
+        }
+    }
+
+    private Path scanLocalRepository() throws Exception {
+        final Path root = this.folder.getRoot().toPath();
+        final Path directory = Files.createDirectories(root.resolve("local/org"));
+        Files.write(directory.resolve("rat.jar"), archive());
+        Files.write(directory.resolve("rat-sources.jar"), archive());
+        final Path output = root.resolve("output");
+
+        Main.main(new String[] {root.resolve("local").toUri().toString(), output.toString()});
+
+        return output;
     }
 
     private void assertThatNothingIsCreatedFor(final String repository) throws Exception {
