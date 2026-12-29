@@ -96,6 +96,7 @@ The <action> type attribute can be add,update,fix,remove.
         Log an error instead of creating empty reports if the repository does not exist or is not reachable.
         Limit the number of retries, as failed requests were repeated endlessly.
         Scan local repositories completely by default, as the previous default filter did not match any archive.
+        Add a page to the site that describes how to analyze remote and local repositories.
         Fix layout of the main page and use an existing repository as example in the documentation and help text.
       </action>
     </release>

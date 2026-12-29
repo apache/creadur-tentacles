@@ -47,6 +47,7 @@
     </breadcrumbs>
     <menu name="Apache Tentacles&#x2122;" inherit="bottom">
       <item name="Introducing Tentacles" href="/index.html"/>
+      <item name="Remote and local repositories" href="/repositories.html"/>
       <item name="Javadocs" href="/apidocs/index.html"/>
       <item name="Downloads" href="/download_tentacles.cgi"/>
       <item name="Changes" href="/changes.html"/>

@@ -37,6 +37,8 @@ https://repository.apache.org/content/repositories/orgapachecreadur-<number>/
 
  Staging repositories are removed after the release, an error is logged if the repository does not exist.
 
+ Local repositories can be analyzed as well, see {{{./repositories.html}remote and local repositories}} for examples.
+
  Assertions must be enabled.
 
  The tool is not specific to Maven and will simply recursively walk the provided URL and download all files matching the following pattern:
