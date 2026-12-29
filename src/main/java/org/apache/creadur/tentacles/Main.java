@@ -379,12 +379,24 @@ public class Main {
     }
 
     private File mirroredFrom(final URI uri) {
-        final String name =
-                uri.toString()
-                        .replace(
-                                this.configuration.getStagingRepositoryURI()
-                                        .toString(), "").replaceFirst("^/", "");
-        return new File(this.layout.getRepositoryDirectory(), name);
+        return new File(this.layout.getRepositoryDirectory(),
+                localPath(uri, this.configuration.getStagingRepositoryURI()));
+    }
+
+    /**
+     * Determines the local path of a resource relative to the given repository. The full URI is
+     * used if the resource is located elsewhere, e.g. if the repository links to http instead of
+     * https. Colons are replaced as they are invalid in Windows paths and break relative links.
+     *
+     * @param resource   URI of the resource to store locally.
+     * @param repository URI of the repository.
+     * @return relative path without any colons.
+     */
+    static String localPath(final URI resource, final URI repository) {
+        return resource.toString()
+                .replace(repository.toString(), "")
+                .replaceFirst("^/", "")
+                .replace(':', '_');
     }
 
 }
