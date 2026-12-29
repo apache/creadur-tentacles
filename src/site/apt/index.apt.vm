@@ -29,6 +29,14 @@ Introduction to Apache Tentacles&#8482;
 java -ea -jar apache-tentacles-${previousTentaclesVersion}-jar-with-dependencies.jar https://repository.apache.org/content/repositories/releases/org/apache/creadur/tentacles/
 +------------------------------------------+
 
+ To check a release candidate use the URL of its staging repository:
+
++------------------------------------------+
+https://repository.apache.org/content/repositories/orgapachecreadur-<number>/
++------------------------------------------+
+
+ Staging repositories are removed after the release, an error is logged if the repository does not exist.
+
  Assertions must be enabled.
 
  The tool is not specific to Maven and will simply recursively walk the provided URL and download all files matching the following pattern:
