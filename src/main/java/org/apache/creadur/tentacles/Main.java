@@ -100,11 +100,26 @@ public class Main {
     	
     	if(args == null || args.length < 1) {
     		log.error("Error: Input parameter missing - you did not specify any component to run Apache Tentacles on.");
-    		log.error("Please launch Apache Tentacles with an URI to work on such as 'https://repository.apache.org/content/repositories/orgapachecreadur-1000/'.");
+    		log.error("Please launch Apache Tentacles with an URI to work on such as 'https://repository.apache.org/content/repositories/releases/org/apache/creadur/tentacles/'.");
     	} else {
-            new Main(args).run();
+            final Configuration configuration = new Configuration(args);
+            final Platform platform = Platform.aPlatform();
+            // check first, as creating an instance already creates the output directories
+            if (repositoryExists(configuration, platform)) {
+                new Main(configuration, platform).run();
+            } else {
+                log.error("Nothing to do, as the repository is not available: {}", configuration.getStagingRepositoryURI());
+            }
     	}
     	
+    }
+
+    private static boolean repositoryExists(final Configuration configuration, final Platform platform) {
+        final URI repository = configuration.getStagingRepositoryURI();
+        if (HTTP.isRepositoryFor(configuration)) {
+            return new NexusClient(platform).exists(repository);
+        }
+        return !LOCAL_FILE_SYSTEM.isRepositoryFor(configuration) || new File(repository).exists();
     }
 
     private void run() throws Exception {
@@ -379,12 +394,29 @@ public class Main {
     }
 
     private File mirroredFrom(final URI uri) {
-        final String name =
-                uri.toString()
-                        .replace(
-                                this.configuration.getStagingRepositoryURI()
-                                        .toString(), "").replaceFirst("^/", "");
-        return new File(this.layout.getRepositoryDirectory(), name);
+        return new File(this.layout.getRepositoryDirectory(),
+                localPath(uri, this.configuration.getStagingRepositoryURI()));
+    }
+
+    /**
+     * Determines the local path of a resource relative to the given repository. Scheme and host
+     * are ignored, as a repository may link to its contents via http instead of https. The full
+     * URI is used if the resource is located outside of the repository.
+     *
+     * @param resource   URI of the resource to store locally.
+     * @param repository URI of the repository.
+     * @return relative path without any colons, as these are invalid on Windows.
+     */
+    static String localPath(final URI resource, final URI repository) {
+        final String rawPath = repository.getRawPath();
+        // S1075 is a false positive: paths of URIs are separated by slashes on every platform
+        final String repositoryPath = rawPath.endsWith("/") ? rawPath : rawPath + "/"; // NOSONAR
+        final String resourcePath = resource.getRawPath();
+
+        final String path = resourcePath.startsWith(repositoryPath)
+                ? resourcePath.substring(repositoryPath.length())
+                : resource.toString();
+        return path.replace(':', '_');
     }
 
 }

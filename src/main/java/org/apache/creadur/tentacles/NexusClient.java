@@ -24,6 +24,7 @@ import org.apache.hc.client5.http.impl.classic.HttpClientBuilder;
 import org.apache.hc.core5.http.ClassicHttpResponse;
 import org.apache.hc.core5.http.Header;
 import org.apache.hc.core5.http.HttpHeaders;
+import org.apache.hc.core5.http.HttpStatus;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -59,6 +60,34 @@ public class NexusClient {
                 .build();
         this.fileSystem = platform.fileSystem();
         this.ioSystem = platform.ioSystem();
+    }
+
+    /**
+     * Checks whether the given URI can be loaded, the reason is logged if this is not the case.
+     *
+     * @param uri URI of the repository.
+     * @return {@code true} if the repository exists and is reachable.
+     */
+    public boolean exists(final URI uri) {
+        try (ClassicHttpResponse response = get(uri)) {
+            return isSuccessful(uri, response);
+        } catch (final IOException e) {
+            log.error("Unable to reach {}", uri, e);
+            return false;
+        }
+    }
+
+    private static boolean isSuccessful(final URI uri, final ClassicHttpResponse response) {
+        final int status = response.getCode();
+        if (status == HttpStatus.SC_OK) {
+            return true;
+        }
+        if (status == HttpStatus.SC_NOT_FOUND) {
+            log.error("Not found: {} (HTTP status {})", uri, status);
+        } else {
+            log.error("Unable to load {} (HTTP status {})", uri, status);
+        }
+        return false;
     }
 
     public File download(final URI uri, final File file) throws IOException {
@@ -115,7 +144,7 @@ public class NexusClient {
                     Thread.interrupted();
                     throw new IOException("Interrupted", ie);
                 }
-                return get(request, tries--); // NOSONAR
+                return get(request, tries - 1);
             } else {
                 throw e;
             }
@@ -128,6 +157,10 @@ public class NexusClient {
 
         try (final ClassicHttpResponse response = get(index);
              final InputStream content = response.getEntity().getContent()) {
+
+            if (!isSuccessful(index, response)) {
+                return resources;
+            }
 
             final StreamLexer lexer = new StreamLexer(content);
             final Set<URI> crawl = new LinkedHashSet<>();

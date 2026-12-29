@@ -90,6 +90,15 @@ The <action> type attribute can be add,update,fix,remove.
       <action issue="TENTACLES-16" type="update" dev="pottlinger" due-to="dependabot">
         TODO: before releasing TENTACLES-16: collect all dependabot updates for release 0.2.
       </action>
+      <action issue="TENTACLES-6" type="fix" dev="pottlinger">
+        Remove the repository URI from local paths even if scheme or host differ and abbreviate report names that are too long.
+        Replace colons in local paths, as directories such as "http:" are invalid on Windows and break links in the reports.
+        Log an error instead of creating empty reports if the repository does not exist or is not reachable.
+        Limit the number of retries, as failed requests were repeated endlessly.
+        Scan local repositories completely by default, as the previous default filter did not match any archive.
+        Add a page to the site that describes how to analyze remote and local repositories.
+        Fix layout of the main page and encoding of the page titles and use an existing repository as example in the documentation and help text.
+      </action>
     </release>
     <release version="0.1" date="2022-10-22" description="Initial release of Tentacles.">
       <action issue="TENTACLES-16" type="add" dev="pottlinger">

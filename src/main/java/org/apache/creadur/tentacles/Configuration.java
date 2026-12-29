@@ -24,8 +24,14 @@ import java.net.URISyntaxException;
 
 public class Configuration {
 
-    private static final String DEFAULT_FILE_REPOSITORY_PATH_NAME_FILTER =
-            "org/apache/openejb";
+    /**
+     * Regular expression that has to match the complete absolute path of an archive. It is only used
+     * for local repositories (file:), remote repositories are always scanned completely.
+     * <p>
+     * This allows to download a remote repository once and to analyze all or parts of its local copy
+     * afterwards, e.g. with {@code -Dfilter=.*-sources.*}
+     */
+    private static final String DEFAULT_FILE_REPOSITORY_PATH_NAME_FILTER = ".*";
     private static final String SYSTEM_PROPERTY_NAME_FOR_FILE_REPOSITORY_PATH_NAME_FILTER =
             "filter";
     private static final int ARGUMENT_INDEX_FOR_LOCAL_ROOT_DIRECTORY = 1;

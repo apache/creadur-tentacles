@@ -13,8 +13,14 @@ GA: [![Github Action master branch status](https://github.com/apache/creadur-ten
 The tool will download all the archives from a nexus/staging repo, unpack
 them and create a little report of what is there.
 
-    java -ea -jar apache-tentacles-0.2-SNAPSHOT-jar-with-dependencies.jar https://repository.apache.org/content/repositories/orgapacheflink-1935/
     java -ea -jar apache-tentacles-0.2-SNAPSHOT-jar-with-dependencies.jar https://repository.apache.org/content/repositories/releases/org/apache/creadur/tentacles/
+
+To check a release candidate use the URL of its staging repository:
+
+    https://repository.apache.org/content/repositories/orgapachecreadur-<number>/
+
+Staging repositories are removed after the release, an error is logged
+if the repository does not exist.
 
 Assertions must be enabled.
 
@@ -37,12 +43,12 @@ Once the tool has run, the following files directories will exist:
     licenses.html
     notices.html
     style.css
-    org.apache.openejb.openejb-core.3.0.4.openejb-core-3.0.4.jar.licenses.html
-    org.apache.openejb.openejb-core.3.0.4.openejb-core-3.0.4.jar.notices.html
-    org.apache.openejb.openejb-standalone.3.0.4.openejb-standalone-3.0.4.zip.licenses.html
-    org.apache.openejb.openejb-standalone.3.0.4.openejb-standalone-3.0.4.zip.notices.html
-    org.apache.openejb.openejb-tomcat-webapp.3.0.4.openejb-tomcat-webapp-3.0.4.war.licenses.html
-    org.apache.openejb.openejb-tomcat-webapp.3.0.4.openejb-tomcat-webapp-3.0.4.war.notices.html
+    apache-tentacles.0.1.apache-tentacles-0.1.jar.licenses.html
+    apache-tentacles.0.1.apache-tentacles-0.1.jar.notices.html
+    apache-tentacles.0.1.apache-tentacles-0.1-jar-with-dependencies.jar.licenses.html
+    apache-tentacles.0.1.apache-tentacles-0.1-jar-with-dependencies.jar.notices.html
+    apache-tentacles.0.1.apache-tentacles-0.1-source-release.zip.licenses.html
+    apache-tentacles.0.1.apache-tentacles-0.1-source-release.zip.notices.html
     ...
 
 ## repo
