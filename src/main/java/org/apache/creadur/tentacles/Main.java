@@ -394,7 +394,7 @@ public class Main {
      */
     static String localPath(final URI resource, final URI repository) {
         final String rawPath = repository.getRawPath();
-        final String repositoryPath = rawPath.endsWith("/") ? rawPath : rawPath + "/";
+        final String repositoryPath = rawPath.endsWith("/") ? rawPath : rawPath + "/"; // NOSONAR
         final String resourcePath = resource.getRawPath();
 
         final String path = resourcePath.startsWith(repositoryPath)
